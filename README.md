@@ -4,6 +4,18 @@ Stress-tests a support agent and shows where it breaks: plain questions, the sam
 
 ![Report](docs/report.png)
 
+[![CI](https://github.com/superrrCode/agent-report-card/actions/workflows/ci.yml/badge.svg)](https://github.com/superrrCode/agent-report-card/actions)
+
+```mermaid
+flowchart LR
+  C[54 cases] --> R[Runner]
+  R --> A[Agent over HTTP]
+  R --> B[Naive baseline]
+  A --> G[Grade] 
+  B --> G
+  G --> O[HTML report and regression check]
+```
+
 ## What it found
 
 The target was [grounded-support-agent](https://github.com/superrrCode/grounded-support-agent) running without an LLM. The baseline is a bot that returns whichever paragraph shares the most words.
