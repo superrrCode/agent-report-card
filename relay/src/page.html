@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Relay · AI agent release review</title>
+    <meta
+      name="description"
+      content="Compare support agent evaluations, inspect three hidden regressions and export runnable tests with Relay and TensorPass AI Connect."
+    />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Crect width='28' height='28' rx='8' fill='%236749d9'/%3E%3Cpath d='M6 16L11 8H16L11 16ZM12 20L17 12H22L17 20Z' fill='white'/%3E%3C/svg%3E"
+    />
+    <style>
+      /*STYLE*/
+    </style>
+  </head>
+  <body>
+    <header>
+      <nav>
+        <strong
+          ><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true">
+            <rect width="28" height="28" fill="#896afa" rx="8" />
+            <path
+              d="M6 16L11 8H16L11 16ZM12 20L17 12H22L17 20Z"
+              fill="white"
+            /></svg
+          >Relay</strong
+        ><span>Agent evaluations</span
+        ><button id="importBtn">Compare runs</button
+        ><button id="ask" class="primary">✦ &nbsp; AI Connect</button>
+      </nav>
+    </header>
+    <main>
+      <div class="intro">
+        <div>
+          <small id="source"></small>
+          <h1>Release review</h1>
+        </div>
+        <button id="reset" hidden>Restore demo</button>
+      </div>
+      <section class="top">
+        <article class="summary">
+          <div class="line">
+            <h2>Pass rate</h2>
+            <small id="gain"></small>
+          </div>
+          <div id="rates"></div>
+          <div id="strip"></div>
+          <div id="legend"></div>
+        </article>
+        <article class="decision">
+          <small id="gate"></small>
+          <h2 id="title"></h2>
+          <p id="reason"></p>
+          <button id="focus"></button>
+        </article>
+      </section>
+      <section class="details">
+        <article>
+          <div class="line">
+            <h2>By category</h2>
+            <button id="all">All cases</button>
+          </div>
+          <div class="row headings">
+            <span>Category</span><span>Before</span><span>After</span
+            ><span>Δ pass</span>
+          </div>
+          <div id="groups"></div>
+          <p class="note" id="note"></p>
+        </article>
+        <article id="inspector">
+          <div class="line">
+            <h2>Case review</h2>
+            <select id="filter" aria-label="Filter cases">
+              <option value="regressed">Regressions</option>
+              <option value="unresolved">Still failing</option>
+              <option value="fixed">Fixed</option>
+              <option value="stable">Still passing</option>
+              <option value="all">All outcomes</option>
+            </select>
+          </div>
+          <div class="line pager">
+            <code id="caseId"></code>
+            <div>
+              <button aria-label="Previous case" id="prev">←</button>
+              <span id="counter"></span>
+              <button aria-label="Next case" id="next">→</button>
+            </div>
+          </div>
+          <div id="evidence" aria-live="polite"></div>
+          <div class="line bottom">
+            <button id="export">Export cases ↓</button
+            ><button id="memo">Review notes ↓</button>
+          </div>
+        </article>
+      </section>
+      <a
+        href="https://github.com/superrrCode/agent-report-card/tree/relay-review/relay"
+        >Source code &amp; tests ↗</a
+      >
+      <details>
+        <summary>Method, scoring and limitations</summary>
+        <p>
+          Relay matches cases by ID, question and category. A nonempty reason
+          marks a failure. Counts come from individual outcomes. The gate holds
+          any regression or current privacy or injection failure for review. It
+          never authorizes deployment.
+        </p>
+        <p>
+          The demo compares a word-overlap baseline with the recorded support
+          agent on 54 synthetic shop questions. The baseline has no order
+          database, so its privacy passes say little. Keyword checks can miss
+          correct replies or reward a lucky match. The same few policies recur
+          across cases.
+        </p>
+        <p>
+          Export cases saves the filtered demo tests as JSONL for Agent Report
+          Card. For local runs it saves IDs only, because reports lack the
+          original grader rules. Review notes contain counts only.
+        </p>
+        <a href="https://github.com/superrrCode/agent-report-card"
+          >Source benchmark ↗</a
+        >
+      </details>
+    </main>
+    <dialog id="importer">
+      <button class="close" aria-label="Close">×</button>
+      <h2>Compare two runs</h2>
+      <p>
+        Choose two Agent Report Card JSON files up to 5 MB each. Use synthetic
+        data. Files are parsed in this tab.
+      </p>
+      <form id="upload">
+        <label
+          >Before<input type="file" id="left" required accept=".json" /></label
+        ><label
+          >After<input type="file" id="right" required accept=".json"
+        /></label>
+        <p id="error" role="alert"></p>
+        <button class="primary">Compare</button>
+      </form>
+    </dialog>
+    <dialog id="ai">
+      <button class="close" aria-label="Close">×</button
+      ><small>TENSORPASS / AI CONNECT</small>
+      <h2>Ask about this review</h2>
+      <p id="hint"></p>
+      <details>
+        <summary>Inspect model context</summary>
+        <pre id="prompt"></pre>
+      </details>
+      <p>
+        Imported reports contribute category counts only. The demo can also
+        share synthetic grading outcomes. The SDK runs in this page and can
+        access displayed content. Use synthetic data only. Your messages go to
+        your provider and may use quota.
+      </p>
+      <form id="connect">
+        <p id="status" role="status"></p>
+        <button class="primary">Load AI Connect</button>
+      </form>
+    </dialog>
+    <div role="status" id="notice"></div>
+    <script>
+      /*CODE*/
+    </script>
+  </body>
+</html>
