@@ -1,6 +1,6 @@
 # Relay · Would you ship a 48-point improvement?
 
-[Open the demo](https://superrrcode.github.io/invoice-po-checker/relay/) · [TensorPass AI Connect](https://github.com/tensorpass/aiconnect)
+[Open the demo](https://superrrcode.github.io/invoice-po-checker/relay-eval/) · [TensorPass AI Connect](https://github.com/tensorpass/aiconnect)
 
 A support agent passes 41 of 54 checks. A word-overlap baseline passes 15. The new agent still loses three cases the baseline got right. Relay shows exactly which ones, what each system said, and how to rerun the failed checks.
 
