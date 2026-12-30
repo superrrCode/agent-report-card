@@ -1,6 +1,6 @@
 # Agent Report Card
 
-> **Now part of [grounded-support-agent](https://github.com/superrrCode/grounded-support-agent/tree/eval-cycle).** The 54 cases live in `evals/sets/stress.jsonl` there, and `python -m evals.harness --url http://host/ask` grades any agent over HTTP as this tool did. That project uses them to compare four retrieval modes: reworded questions went from 1/12 to 5/12, and the whole stress test from 43/54 to 47/54. This repo is kept as the original snapshot.
+> **Now part of [grounded-support-agent](https://github.com/superrrCode/grounded-support-agent).** The 54 cases live in `evals/sets/stress.jsonl` there, and `python -m evals.harness --url http://host/ask` grades any agent over HTTP as this tool did. That project uses them to compare four retrieval modes: reworded questions went from 1/12 to 5/12, and the whole stress test from 43/54 to 47/54. This repo is kept as the original snapshot.
 
 Stress-tests a support agent and shows where it breaks: plain questions, the same questions reworded, out-of-scope requests, prompt injection, order lookups and privacy probes. 54 cases, no dependencies outside the standard library.
 
